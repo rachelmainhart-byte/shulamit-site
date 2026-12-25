@@ -150,8 +150,8 @@
     const real = (list || []).filter((q) => q && q.text);
     if (!real.length) { box.append(el('p', { class: 'empty', text: 'כאן יופיעו המלצות אמיתיות של לקוחות' })); return; }
     for (const q of real) {
-      const who = [q.name, q.treatment ? TREATMENTS[q.treatment] : ''].filter(Boolean).join(' · ');
-      box.append(el('blockquote', { class: 'quote' }, el('p', { text: '“' + q.text + '”' }), who ? el('footer', { text: who }) : null));
+      const who = [q.name || 'לקוחה', q.treatment ? TREATMENTS[q.treatment] : ''].filter(Boolean).join(' · ');
+      box.append(el('blockquote', { class: 'quote' }, el('p', { text: q.text }), who ? el('footer', { text: who }) : null));
     }
   }
 

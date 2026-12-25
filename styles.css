@@ -142,6 +142,10 @@ p{margin:0 0 12px}
 .about p{color:var(--text);font-size:16.5px}
 .about-ph{aspect-ratio:4/5;max-width:320px;width:100%;margin:0 auto;background:var(--pink);border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;color:var(--muted)}
 .about .sample{margin-inline:0}
+.about-img{margin:0 auto;max-width:320px;width:100%}
+.about-img img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid #e6cfa6}
+.about-img figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+.contact-img{width:100%;height:auto;max-height:420px;object-fit:cover;margin-top:26px;border:1px solid #e6cfa6}
 @media (min-width:760px){.about{grid-template-columns:300px minmax(0,1fr)}}
 
 /* המלצות */
