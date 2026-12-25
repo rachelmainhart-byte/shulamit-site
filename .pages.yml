@@ -69,6 +69,21 @@ content:
             - { value: removal, label: הסרת איפור קבוע }
             - { value: makeup, label: איפור כלות וערב }
 
+  - name: clinics
+    label: הקליניקות
+    type: file
+    path: content/clinics.json
+    list: true
+    fields:
+      - { name: city, label: עיר, type: string, required: true }
+      - { name: photo, label: תמונה של הקליניקה, type: image }
+      - { name: address, label: כתובת, type: string }
+      - { name: days, label: ימים ושעות, type: string }
+      - name: waze
+        label: קישור לוויז
+        description: מעתיקים מוויז את הקישור "שיתוף מיקום"
+        type: string
+
   - name: settings
     label: פרטי קשר
     type: file

@@ -155,6 +155,23 @@
     }
   }
 
+  // ---------- קליניקות ----------
+  function renderClinics(list) {
+    const box = $('clinic-list');
+    box.replaceChildren();
+    for (const c of (Array.isArray(list) ? list : []).filter((x) => x && x.city)) {
+      const ph = el('div', { class: 'cph' });
+      if (c.photo) ph.append(el('img', { src: c.photo, alt: 'הקליניקה ב' + c.city, loading: 'lazy', decoding: 'async' }));
+      else ph.append(el('span', { text: 'תמונה בקרוב' }));
+      const body = el('div', { class: 'cbody' }, el('h3', { text: c.city }));
+      const line = (label, v) => { const p = el('p'); p.append(el('strong', { text: label + ': ' })); if (v) p.append(document.createTextNode(v)); else p.append(el('span', { class: 'todo', text: 'יתווסף' })); body.append(p); };
+      line('כתובת', c.address);
+      line('ימים ושעות', c.days);
+      if (c.waze && /^https:\/\//.test(c.waze)) body.append(el('a', { class: 'btn ghost', href: c.waze, target: '_blank', rel: 'noopener', text: 'ניווט בוויז' }));
+      box.append(el('article', { class: 'clinic' }, ph, body));
+    }
+  }
+
   // ---------- תפריט ----------
   const nav = $('nav'), mb = $('menu-btn');
   mb.addEventListener('click', () => { nav.hidden = !nav.hidden; mb.setAttribute('aria-expanded', String(!nav.hidden)); });
@@ -163,12 +180,12 @@
 
   // ---------- טעינה ----------
   (async () => {
-    const [settings, items, quotes] = await Promise.all([load('settings', {}), load('gallery', []), load('testimonials', [])]);
+    const [settings, items, quotes, clinics] = await Promise.all([load('settings', {}), load('gallery', []), load('testimonials', []), load('clinics', [])]);
     renderContact(settings || {});
     // תוצאות אחרי החלמה קודם, תמונות "מיד אחרי" בסוף
     gallery = (Array.isArray(items) ? items : []).filter((g) => g && g.after)
       .sort((a, b) => (a.stage === 'fresh' && a.treatment !== 'makeup') - (b.stage === 'fresh' && b.treatment !== 'makeup'));
     $('gallery-sample').hidden = !gallery.some((g) => String(g.after).includes('images/samples/'));
-    renderHero(); renderChips(); renderGrid(); renderQuotes(quotes);
+    renderHero(); renderChips(); renderGrid(); renderQuotes(quotes); renderClinics(clinics);
   })();
 }
