@@ -172,6 +172,18 @@
     }
   }
 
+  // ---------- שובר מתנה ----------
+  function renderGift(g, settings) {
+    if (!g || typeof g !== 'object') return;
+    if (g.title) $('gift-title').textContent = g.title;
+    if (g.subtitle) $('gift-sub').textContent = g.subtitle;
+    if (g.text) $('gift-text').textContent = g.text;
+    if (g.image) $('gift-img').src = g.image;
+    if (g.button_text) $('gift-btn').textContent = g.button_text;
+    const wa = waUrl(Object.assign({}, settings, { whatsapp_message: g.whatsapp_message || settings.whatsapp_message }));
+    if (wa) $('gift-btn').href = wa;
+  }
+
   // ---------- תפריט ----------
   const nav = $('nav'), mb = $('menu-btn');
   mb.addEventListener('click', () => { nav.hidden = !nav.hidden; mb.setAttribute('aria-expanded', String(!nav.hidden)); });
@@ -180,12 +192,12 @@
 
   // ---------- טעינה ----------
   (async () => {
-    const [settings, items, quotes, clinics] = await Promise.all([load('settings', {}), load('gallery', []), load('testimonials', []), load('clinics', [])]);
+    const [settings, items, quotes, clinics, gift] = await Promise.all([load('settings', {}), load('gallery', []), load('testimonials', []), load('clinics', []), load('gift', null)]);
     renderContact(settings || {});
     // תוצאות אחרי החלמה קודם, תמונות "מיד אחרי" בסוף
     gallery = (Array.isArray(items) ? items : []).filter((g) => g && g.after)
       .sort((a, b) => (a.stage === 'fresh' && a.treatment !== 'makeup') - (b.stage === 'fresh' && b.treatment !== 'makeup'));
     $('gallery-sample').hidden = !gallery.some((g) => String(g.after).includes('images/samples/'));
-    renderHero(); renderChips(); renderGrid(); renderQuotes(quotes); renderClinics(clinics);
+    renderHero(); renderChips(); renderGrid(); renderQuotes(quotes); renderClinics(clinics); renderGift(gift, settings || {});
   })();
 }

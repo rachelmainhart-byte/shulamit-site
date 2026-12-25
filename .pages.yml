@@ -84,6 +84,18 @@ content:
         description: מעתיקים מוויז את הקישור "שיתוף מיקום"
         type: string
 
+  - name: gift
+    label: שובר מתנה
+    type: file
+    path: content/gift.json
+    fields:
+      - { name: title, label: כותרת, type: string }
+      - { name: subtitle, label: שורה מתחת לכותרת, type: string }
+      - { name: text, label: טקסט, type: text }
+      - { name: image, label: תמונה של השובר, type: image }
+      - { name: button_text, label: הכיתוב על הכפתור, type: string }
+      - { name: whatsapp_message, label: ההודעה שנפתחת בוואטסאפ, type: string }
+
   - name: settings
     label: פרטי קשר
     type: file

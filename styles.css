@@ -186,3 +186,9 @@ p{margin:0 0 12px}
 .lb-close{position:absolute;top:-4px;inset-inline-end:0;width:44px;height:44px;border:0;background:none;color:#fff;font-size:32px;cursor:pointer;z-index:2}
 #lb-body{padding-top:44px}
 #lb-body p{color:#fff;text-align:center;margin-top:10px}
+
+/* שובר מתנה */
+.gift{display:grid;gap:24px;align-items:center}
+.gift img{width:100%;max-width:340px;margin:0 auto;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid #e6cfa6}
+.gift p{color:var(--text);font-size:16.5px}
+@media (min-width:760px){.gift{grid-template-columns:320px minmax(0,1fr)}}
