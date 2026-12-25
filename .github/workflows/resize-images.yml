@@ -1,0 +1,42 @@
+# מקטין תמונות שהועלו לגלריה ומוחק מהן נתוני מיקום, כדי שהאתר ייטען מהר בטלפון
+name: הקטנת תמונות
+on:
+  push:
+    paths:
+      - 'images/uploads/**'
+permissions:
+  contents: write
+jobs:
+  resize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: התקנת ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: הקטנה
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            FILES=$(git ls-files 'images/uploads/*')
+          else
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- images/uploads)
+          fi
+          echo "$FILES" | while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            case "${f,,}" in
+              *.jpg|*.jpeg|*.png|*.webp)
+                mogrify -auto-orient -resize '1600x1600>' -strip -quality 82 "$f"
+                echo "הוקטן: $f";;
+            esac
+          done
+      - name: שמירה
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "הקטנת תמונות שהועלו"
+            git push
+          fi

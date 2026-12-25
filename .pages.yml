@@ -1,0 +1,94 @@
+# הגדרות עמוד הניהול (Pages CMS): מה שולמית יכולה לעדכן מהטלפון
+media:
+  input: images/uploads
+  output: images/uploads
+
+content:
+  - name: gallery
+    label: גלריה לפני ואחרי
+    type: file
+    path: content/gallery.json
+    list: true
+    fields:
+      - name: treatment
+        label: סוג הטיפול
+        type: select
+        required: true
+        options:
+          values:
+            - { value: brows, label: גבות }
+            - { value: lips, label: שפתיים }
+            - { value: lashline, label: קו ריסים }
+            - { value: removal, label: הסרת איפור קבוע }
+            - { value: makeup, label: איפור כלות וערב }
+      - name: stage
+        label: מתי צולמה תמונת האחרי
+        description: לאיפור כלות וערב זה לא משנה
+        type: select
+        default: healed
+        options:
+          values:
+            - { value: healed, label: אחרי החלמה }
+            - { value: fresh, label: מיד אחרי הטיפול }
+      - name: before
+        label: תמונת לפני (לא חובה)
+        type: image
+      - name: after
+        label: תמונת אחרי (או תמונה אחת שכבר משלבת לפני ואחרי)
+        type: image
+        required: true
+      - name: caption
+        label: כיתוב קצר (לא חובה)
+        type: string
+      - name: featured
+        label: להציג בראש האתר
+        type: boolean
+        default: false
+
+  - name: testimonials
+    label: המלצות
+    type: file
+    path: content/testimonials.json
+    list: true
+    fields:
+      - name: name
+        label: שם פרטי של הלקוחה
+        type: string
+      - name: text
+        label: מה היא כתבה
+        type: text
+        required: true
+      - name: treatment
+        label: על איזה טיפול (לא חובה)
+        type: select
+        options:
+          values:
+            - { value: brows, label: גבות }
+            - { value: lips, label: שפתיים }
+            - { value: lashline, label: קו ריסים }
+            - { value: removal, label: הסרת איפור קבוע }
+            - { value: makeup, label: איפור כלות וערב }
+
+  - name: settings
+    label: פרטי קשר
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: business_name, label: שם העסק, type: string }
+      - name: whatsapp
+        label: מספר וואטסאפ
+        description: בספרות בלבד, עם 972 בהתחלה ובלי 0, למשל 972533966277
+        type: string
+      - { name: phone_display, label: הטלפון כפי שיופיע באתר, type: string }
+      - { name: email, label: מייל, type: string }
+      - { name: whatsapp_message, label: ההודעה שנפתחת בוואטסאפ, type: string }
+      - { name: address, label: כתובת, type: string }
+      - { name: area, label: אזור או יישוב, type: string }
+      - { name: maps_link, label: קישור למפה, type: string }
+      - { name: hours, label: ימים ושעות, type: string }
+      - { name: instagram, label: קישור לאינסטגרם, type: string }
+      - { name: facebook, label: קישור לפייסבוק, type: string }
+      - name: show_draft_banner
+        label: להציג את הפס "תצוגה מקדימה" בראש האתר
+        description: לכבות כשהאתר מוכן
+        type: boolean

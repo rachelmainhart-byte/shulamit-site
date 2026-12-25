@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שולמית אפרהימי · איפור קבוע</title>
+<meta name="claude:search" content="Draft one-page website for a permanent makeup artist, in Hebrew, right to left. Light cream and blush page with thin burgundy bars and a gold lotus wordmark. Sections for treatments, removal of old permanent makeup, bridal and evening makeup, the process, a before and after gallery with filters, aftercare and questions, about, reviews and contact with a WhatsApp button. Beauty salon landing page.">
+<meta name="description" content="שולמית אפרהימי, איפור קבוע: גבות במיקרובליידינג, שפתיים, קו ריסים, הסרה של איפור קבוע ישן, וגם איפור כלות וערב.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="draft" id="draft-banner" hidden>תצוגה מקדימה: הטקסטים והתמונות לדוגמה, והלוגו זמני עד שיגיע הקובץ</div>
+
+<header class="hdr">
+  <button class="menu-btn" id="menu-btn" aria-label="תפריט" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  <a class="logo" href="#top" aria-label="שולמית, לראש הדף">
+    <svg class="lotus" viewBox="-64 -56 128 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M0 40 C-18 10 -18 -20 0 -50 C18 -20 18 10 0 40Z"/><path d="M0 40 C-30 25 -52 0 -60 -28 C-30 -24 -10 -5 0 40Z"/><path d="M0 40 C30 25 52 0 60 -28 C30 -24 10 -5 0 40Z"/></g></svg>
+    <span class="word">SHULAMIT</span>
+    <span class="tag">יופי של פינוק</span>
+  </a>
+  <span class="hdr-space"></span>
+  <nav id="nav" class="nav" hidden>
+    <a href="#treatments">הטיפולים</a>
+    <a href="#removal">הסרת איפור קבוע</a>
+    <a href="#makeup">איפור כלות וערב</a>
+    <a href="#process">איך זה עובד</a>
+    <a href="#gallery">לפני ואחרי</a>
+    <a href="#aftercare">הוראות ושאלות</a>
+    <a href="#about">על שולמית</a>
+    <a href="#reviews">המלצות</a>
+    <a href="#contact">יצירת קשר</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker">איפור קבוע · שולמית אפרהימי</p>
+      <h1>יופי טבעי, בקו מדויק</h1>
+      <p class="lead">איפור קבוע בעבודת יד של אומנית: גבות, שפתיים וקו ריסים שנראים כמו שלך, רק מסודרים יותר.</p>
+      <a class="btn wa-link" href="#contact">לתיאום בוואטסאפ</a>
+      <p class="sample">טקסט לדוגמה</p>
+    </div>
+    <figure class="hero-ba" id="hero-ba"></figure>
+  </div>
+</section>
+
+<section class="sec cream" id="treatments">
+  <div class="wrap">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>הטיפולים</h2><p>כל טיפול מתחיל בשרטוט שמותאם לפנים שלך</p></div>
+    <div class="cards">
+      <article class="card">
+        <h3>גבות במיקרובליידינג</h3>
+        <p>קווים דקים בדמות שערות, בשרטוט שמותאם לתווי הפנים. לגבות דלילות, לא סימטריות, או למי שרוצה להפסיק לצייר אותן כל בוקר.</p>
+        <p class="meta">משך הטיפול וכמה זמן התוצאה מחזיקה: יתווספו</p>
+      </article>
+      <article class="card">
+        <h3>שפתיים</h3>
+        <p>צבע עדין שמגדיר את קו השפתיים ומוסיף להן גוון, בגוון שבוחרות יחד.</p>
+        <p class="meta">משך הטיפול וכמה זמן התוצאה מחזיקה: יתווספו</p>
+      </article>
+      <article class="card">
+        <h3>קו ריסים</h3>
+        <p>קו דק בבסיס הריסים שמעבה את המבט, בלי לצייר אייליינר כל יום.</p>
+        <p class="meta">משך הטיפול וכמה זמן התוצאה מחזיקה: יתווספו</p>
+      </article>
+    </div>
+    <p class="also">גם עיצוב גבות טבעי, בלי איפור קבוע.</p>
+    <p class="sample">טקסט לדוגמה</p>
+  </div>
+</section>
+
+<section class="sec blush" id="removal">
+  <div class="wrap narrow">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>הסרת איפור קבוע</h2><p>לאיפור קבוע ישן שלא יצא כמו שרצית</p></div>
+    <div class="card rm">
+      <p>איפור קבוע שנעשה פעם ועם השנים הכחיל, דהה או פשוט לא מתאים לפנים? שולמית מסירה ומתקנת איפור קבוע קודם, כדי שאפשר יהיה להתחיל מחדש.</p>
+      <ul class="ticks">
+        <li>גוון שהכחיל או השתנה</li>
+        <li>צבע שדהה בצורה לא אחידה</li>
+        <li>צורה שלא מתאימה לפנים</li>
+      </ul>
+      <p class="meta">השיטה, מספר המפגשים וההפרש ביניהם: יתווספו</p>
+      <div class="row-btns">
+        <a class="btn ghost" href="#gallery" data-filter="removal">לתמונות של הסרות</a>
+        <a class="btn wa-link" href="#contact">לשאלות על הסרה</a>
+      </div>
+    </div>
+    <p class="sample">טקסט לדוגמה</p>
+  </div>
+</section>
+
+<section class="sec cream" id="makeup">
+  <div class="wrap narrow">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>איפור כלות וערב</h2><p>גם לאירוע אחד, לא רק לשנים</p></div>
+    <div class="card">
+      <p>מלבד איפור קבוע, שולמית מאפרת כלות ונשים לאירועים: איפור שמחמיא לפנים, מחזיק לאורך הערב ונראה טוב גם בתמונות.</p>
+      <p class="meta">מה כלול, ניסיון איפור לפני החתונה והגעה למקום האירוע: יתווספו</p>
+      <div class="row-btns">
+        <a class="btn ghost" href="#gallery" data-filter="makeup">לתמונות איפור</a>
+        <a class="btn wa-link" href="#contact">לתיאום איפור לאירוע</a>
+      </div>
+    </div>
+    <p class="sample">טקסט לדוגמה</p>
+  </div>
+</section>
+
+<section class="sec blush" id="process">
+  <div class="wrap narrow">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>איך זה עובד</h2><p>מהשרטוט הראשון ועד התוצאה הסופית</p></div>
+    <ol class="steps">
+      <li><h4>שרטוט מדויק</h4><p>מתכננות יחד את הצורה, ושולמית משרטטת אותה על הפנים לפני שמתחילות. רק כשהצורה מתאימה, ממשיכים.</p></li>
+      <li><h4>הטיפול הראשון</h4><p>עבודה עדינה ומדויקת, בגוון שנבחר מראש.</p></li>
+      <li><h4>שבוע של החלמה</h4><p>האזור מתייבש ומתקלף. לא מקלפים ולא מגרדים, נותנים לו לרדת לבד.</p></li>
+      <li><h4>טיפול שני, כחודש אחרי</h4><p>תיקונים ודיוקים, כדי שהתוצאה תהיה בדיוק כמו שתכננו.</p></li>
+      <li><h4>התוצאה הסופית</h4><p>במשך כמה שבועות הפיגמנט מתייצב ומגיע לגוון הסופי.</p></li>
+    </ol>
+    <p class="sample">טקסט לדוגמה</p>
+  </div>
+</section>
+
+<section class="sec cream" id="gallery">
+  <div class="wrap">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>לפני ואחרי</h2><p>רוב התמונות צולמו אחרי החלמה. תמונה שצולמה מיד אחרי הטיפול מסומנת.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="סינון לפי טיפול"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">בשעות הראשונות אחרי טיפול שפתיים השפתיים נפוחות, ולכן תמונה שצולמה מיד אחרי הטיפול נראית אחרת מהתוצאה אחרי החלמה.</p>
+    <p class="sample" id="gallery-sample" hidden>תמונות לדוגמה</p>
+  </div>
+</section>
+
+<section class="sec blush" id="aftercare">
+  <div class="wrap narrow">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>אחרי הטיפול</h2><p>הוראות שאפשר לשמור ולחזור אליהן</p></div>
+    <ul class="ticks big">
+      <li>בשבוע הראשון האזור מתייבש ומתקלף. זה חלק רגיל מההחלמה.</li>
+      <li>לא מקלפים ולא מגרדים: נותנים לקילוף לרדת לבד.</li>
+      <li class="todo">שאר ההוראות, יום אחרי יום: יתווספו לפי שולמית</li>
+    </ul>
+    <h3 class="sub">שאלות נפוצות</h3>
+    <div class="faq">
+      <details><summary>מתי רואים את התוצאה הסופית?</summary><p>אחרי שבוע של קילוף, ועוד כמה שבועות עד שהפיגמנט מתייצב. הטיפול השני, כחודש אחרי הראשון, מדייק את התוצאה.</p></details>
+      <details><summary>למה צריך טיפול שני?</summary><p>בטיפול השני שולמית מתקנת ומדייקת אחרי שהעור החלים, כדי שהתוצאה תהיה אחידה ומדויקת.</p></details>
+      <details><summary>למה השפתיים נראות אחרת מיד אחרי הטיפול?</summary><p>בשעות הראשונות אחרי טיפול שפתיים השפתיים נפוחות. אחרי שהנפיחות יורדת והאזור מחלים, התוצאה נראית אחרת.</p></details>
+      <details><summary>זה כואב?</summary><p class="todo">התשובה תיכתב לפי שולמית</p></details>
+      <details><summary>כמה זמן זה מחזיק?</summary><p class="todo">התשובה תיכתב לפי שולמית</p></details>
+      <details><summary>למי הטיפול לא מתאים?</summary><p class="todo">התשובה תיכתב לפי שולמית</p></details>
+    </div>
+    <p class="sample">טקסט לדוגמה</p>
+  </div>
+</section>
+
+<section class="sec cream" id="about">
+  <div class="wrap about">
+    <div class="about-ph" aria-label="מקום לתמונה של שולמית"><span>תמונה של שולמית</span></div>
+    <div>
+      <div class="st start"><span class="orn" aria-hidden="true"></span><h2>על שולמית</h2></div>
+      <p>אני שולמית אפרהימי, נשואה ואמא לשלושה. כבר קרוב לעשור אני עוסקת במה שאני הכי אוהבת, ומעניקה למאות נשים איכות חיים וביטחון עצמי בעזרת איפור קבוע וטיפולי יופי.</p>
+      <p>כל טיפול אצלי מתחיל בשרטוט מדויק על הפנים, ורק כשהצורה מתאימה מתחילים.</p>
+      <p>אני מאמינה שככל שמשקיעים במשהו יותר, אוהבים אותו יותר. אז תשקיעי בך.</p>
+      <p class="sample">טיוטה לפי הפרופיל בוואטסאפ, לאישור של שולמית</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec blush" id="reviews">
+  <div class="wrap">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>מה אומרות הלקוחות</h2></div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="sec cream" id="contact">
+  <div class="wrap narrow">
+    <div class="st"><span class="orn" aria-hidden="true"></span><h2>יצירת קשר</h2><p>הכי מהיר בוואטסאפ</p></div>
+    <a class="btn big wa-link" href="#contact">לשליחת הודעה בוואטסאפ</a>
+    <dl class="contact" id="contact-list"></dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo foot-logo">
+    <svg class="lotus" viewBox="-64 -56 128 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M0 40 C-18 10 -18 -20 0 -50 C18 -20 18 10 0 40Z"/><path d="M0 40 C-30 25 -52 0 -60 -28 C-30 -24 -10 -5 0 40Z"/><path d="M0 40 C30 25 52 0 60 -28 C30 -24 10 -5 0 40Z"/></g></svg>
+    <span class="word">SHULAMIT</span>
+    <span class="tag">יופי של פינוק</span>
+  </div>
+  <p>שולמית אפרהימי · איפור קבוע</p>
+  <p class="small">© <span id="year"></span></p>
+</footer>
+
+<a class="wa-float wa-link" href="#contact" aria-label="וואטסאפ לשולמית">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-4 1 1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<dialog class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close" aria-label="סגירה">×</button>
+  <div id="lb-body"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

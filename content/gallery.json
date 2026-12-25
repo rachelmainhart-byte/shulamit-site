@@ -1,0 +1,50 @@
+[
+  {
+    "treatment": "brows",
+    "stage": "healed",
+    "before": "images/samples/brows-before.svg",
+    "after": "images/samples/brows-after.svg",
+    "caption": "גבות במיקרובליידינג",
+    "featured": true
+  },
+  {
+    "treatment": "lips",
+    "stage": "healed",
+    "before": "images/samples/lips-before.svg",
+    "after": "images/samples/lips-after.svg",
+    "caption": "שפתיים",
+    "featured": false
+  },
+  {
+    "treatment": "lashline",
+    "stage": "healed",
+    "before": "images/samples/lash-before.svg",
+    "after": "images/samples/lash-after.svg",
+    "caption": "קו ריסים",
+    "featured": false
+  },
+  {
+    "treatment": "removal",
+    "stage": "healed",
+    "before": "images/samples/removal-before.svg",
+    "after": "images/samples/removal-after.svg",
+    "caption": "הסרה של איפור קבוע ישן",
+    "featured": false
+  },
+  {
+    "treatment": "makeup",
+    "stage": "healed",
+    "before": "",
+    "after": "images/samples/makeup.svg",
+    "caption": "איפור ערב",
+    "featured": false
+  },
+  {
+    "treatment": "lips",
+    "stage": "fresh",
+    "before": "",
+    "after": "images/samples/lips-fresh.svg",
+    "caption": "שפתיים, מיד אחרי הטיפול",
+    "featured": false
+  }
+]
