@@ -13,8 +13,8 @@
 - `.github/workflows/resize-images.yml` – מקטין כל תמונה שמועלית ומוחק ממנה נתוני מיקום.
 
 ## הקמה (פעם אחת, רחל)
-1. ב-GitHub: ליצור מאגר חדש ציבורי בשם `shulamit-site`, ולהעלות אליו את כל הקבצים מהתיקייה הזאת, כולל הקבצים שמתחילים בנקודה.
-2. במאגר: Settings ← Pages ← Build and deployment: לבחור Deploy from a branch, ענף `main`, תיקייה `/ (root)`, ולשמור. אחרי כמה דקות האתר עולה בכתובת `https://<שם-המשתמש>.github.io/shulamit-site/`.
+1. המאגר `shulamit-site` כבר קיים, פרטי, עם כל הקבצים.
+2. כדי שהאתר יעלה לאוויר בחינם ב-GitHub Pages, המאגר צריך להיות ציבורי (Settings ← General ← Change visibility). אחר כך: Settings ← Pages ← Build and deployment: לבחור Deploy from a branch, ענף `main`, תיקייה `/ (root)`, ולשמור. אחרי כמה דקות האתר עולה בכתובת `https://<שם-המשתמש>.github.io/shulamit-site/`.
 3. להיכנס ל-https://app.pagescms.org עם חשבון ה-GitHub, לאשר את ההתקנה של Pages CMS על המאגר, ולפתוח אותו.
 4. ב-Pages CMS: Collaborators ← Invite collaborator ← המייל של שולמית. היא נכנסת עם המייל, בלי חשבון GitHub.
 5. אחר כך, לא חובה: דומיין משלה (Settings ← Pages ← Custom domain).
