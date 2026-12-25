@@ -95,7 +95,7 @@
       el('span', { text: item.caption || TREATMENTS[item.treatment] || '' }));
     if (fresh) {
       cap.append(el('p', { class: 'warn', text: item.treatment === 'lips'
-        ? 'צולם מיד אחרי הטיפול: השפתיים עוד נפוחות, והתוצאה אחרי החלמה נראית אחרת.'
+        ? 'צולם מיד אחרי הטיפול: השפתיים עוד נפוחות, ובהחלמה הפיגמנט מתבהר בכ-40% לתוצאה טבעית ועדינה.'
         : 'צולם מיד אחרי הטיפול, לפני ההחלמה. התוצאה הסופית נראית אחרת.' }));
     }
     return el('figure', { class: 'item' }, btn, cap);
