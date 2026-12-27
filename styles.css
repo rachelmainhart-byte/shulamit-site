@@ -192,3 +192,12 @@ p{margin:0 0 12px}
 .gift img{width:100%;max-width:340px;margin:0 auto;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid #e6cfa6}
 .gift p{color:var(--text);font-size:16.5px}
 @media (min-width:760px){.gift{grid-template-columns:320px minmax(0,1fr)}}
+
+/* יתרונות */
+.why-h{margin-top:8px}
+.why{list-style:none;counter-reset:w;padding:0;margin:0 0 30px;display:grid;gap:10px}
+@media (min-width:760px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why li{counter-increment:w;position:relative;background:#fff;padding:14px 16px;padding-inline-start:52px;color:var(--text);font-size:15.5px;line-height:1.55}
+.why li::before{content:counter(w);position:absolute;inset-inline-start:12px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--burgundy);font:500 15px/28px var(--serif);text-align:center}
+.why strong{color:var(--burgundy);font-weight:500}
+.st p{max-width:42em;margin-inline:auto}
