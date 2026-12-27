@@ -1,5 +1,5 @@
-// האתר של שולמית: הגלריה, ההמלצות ופרטי הקשר נטענים מקבצי content/
-// ששולמית מעדכנת מעמוד הניהול. שאר הטקסטים כתובים ב-index.html.
+// האתר של שולמית: הגלריה, ההמלצות, הקליניקות, השובר ופרטי הקשר נטענים מקבצי content/
+// ששולמית מעדכנת מעמוד הניהול. הטקסטים הקבועים של כל דף נבנים מ-tools/build_pages.py.
 {
   const TREATMENTS = { brows: 'גבות', lips: 'שפתיים', lashline: 'קו ריסים', removal: 'הסרה', makeup: 'איפור כלות וערב' };
   const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@
   };
 
   async function load(name, fallback) {
-    if (window.SITE_DATA && window.SITE_DATA[name]) return window.SITE_DATA[name];
+    if (window.SITE_DATA && window.SITE_DATA[name] !== undefined) return window.SITE_DATA[name];
     try {
       const r = await fetch('content/' + name + '.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
@@ -28,49 +28,53 @@
   }
 
   // ---------- וואטסאפ ופרטי קשר ----------
-  function waUrl(s) {
+  function waUrl(s, msg) {
     const num = String(s.whatsapp || '').replace(/\D/g, '');
     if (!num) return '';
-    const msg = s.whatsapp_message ? '?text=' + encodeURIComponent(s.whatsapp_message) : '';
-    return 'https://wa.me/' + num + msg;
+    const m = msg || s.whatsapp_message;
+    return 'https://wa.me/' + num + (m ? '?text=' + encodeURIComponent(m) : '');
   }
 
   function renderContact(s) {
-    const wa = waUrl(s);
     document.querySelectorAll('.wa-link').forEach((a) => {
-      if (wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; }
+      const u = waUrl(s, a.dataset.waMsg);
+      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
     });
-
-    const rows = [
-      ['וואטסאפ', s.phone_display, wa],
-      ['טלפון', s.phone_display, s.whatsapp ? 'tel:+' + String(s.whatsapp).replace(/\D/g, '') : ''],
-      ['מייל', s.email, s.email ? 'mailto:' + s.email : ''],
-      ['מיקום', [s.address, s.area].filter(Boolean).join(', '), s.maps_link],
-      ['שעות', s.hours, ''],
-      ['אינסטגרם', s.instagram ? 'לעמוד באינסטגרם' : '', s.instagram],
-      ['פייסבוק', s.facebook ? 'לעמוד בפייסבוק' : '', s.facebook],
-    ];
     const dl = $('contact-list');
-    dl.replaceChildren();
-    for (const [label, value, href] of rows) {
-      if (!value && (label === 'פייסבוק')) continue;
-      dl.append(el('dt', { text: label }));
-      const dd = el('dd');
-      if (!value) dd.append(el('span', { class: 'todo', text: 'יתווסף' }));
-      else if (href) {
-        const a = el('a', { href, text: value });
-        if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
-        if (label !== 'מייל' && label !== 'מיקום') a.dir = 'ltr';
-        dd.append(a);
-      } else dd.append(document.createTextNode(value));
-      dl.append(dd);
+    if (dl) {
+      const prev = dl.previousElementSibling;
+      const wa = waUrl(s, prev && prev.dataset ? prev.dataset.waMsg : '');
+      const rows = [
+        ['וואטסאפ וטלפון', s.phone_display, wa],
+        ['מייל', s.email, s.email ? 'mailto:' + s.email : ''],
+        ['קליניקות', [s.address, s.area].filter(Boolean).join(', '), s.maps_link],
+        ['שעות', s.hours, ''],
+        ['אינסטגרם', s.instagram ? 'לעמוד באינסטגרם' : '', s.instagram],
+        ['פייסבוק', s.facebook ? 'לעמוד בפייסבוק' : '', s.facebook],
+      ];
+      if (rows.some((r) => r[1])) {
+        dl.replaceChildren();
+        for (const [label, value, href] of rows) {
+          if (!value) continue;
+          dl.append(el('dt', { text: label }));
+          const dd = el('dd');
+          if (href) {
+            const a = el('a', { href, text: value });
+            if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+            if (label === 'וואטסאפ וטלפון') a.dir = 'ltr';
+            dd.append(a);
+          } else dd.append(document.createTextNode(value));
+          dl.append(dd);
+        }
+      }
     }
-    if (s.show_draft_banner) $('draft-banner').hidden = false;
+    if (s.show_draft_banner && $('draft-banner')) $('draft-banner').hidden = false;
   }
 
   // ---------- גלריה ----------
   let gallery = [];
   let current = 'all';
+  const isFresh = (g) => g.stage === 'fresh' && g.treatment !== 'makeup';
 
   function photos(item) {
     const pair = el('div', { class: 'pair' + (item.before ? '' : ' one') });
@@ -86,12 +90,11 @@
   }
 
   function card(item) {
-    const makeup = item.treatment === 'makeup';
-    const fresh = !makeup && item.stage === 'fresh';
+    const fresh = isFresh(item);
     const btn = el('button', { type: 'button', 'aria-label': 'להגדלה' }, photos(item));
     btn.addEventListener('click', () => openLightbox(item));
     const cap = el('figcaption', {},
-      makeup ? null : el('span', { class: 'badge' + (fresh ? ' fresh' : ''), text: fresh ? 'מיד אחרי הטיפול' : 'אחרי החלמה' }),
+      item.treatment === 'makeup' ? null : el('span', { class: 'badge' + (fresh ? ' fresh' : ''), text: fresh ? 'מיד אחרי הטיפול' : 'אחרי החלמה' }),
       el('span', { text: item.caption || TREATMENTS[item.treatment] || '' }));
     if (fresh) {
       cap.append(el('p', { class: 'warn', text: item.treatment === 'lips'
@@ -102,8 +105,9 @@
   }
 
   function renderChips() {
-    const used = Object.keys(TREATMENTS).filter((t) => gallery.some((g) => g.treatment === t));
     const box = $('chips');
+    if (!box) return;
+    const used = Object.keys(TREATMENTS).filter((t) => gallery.some((g) => g.treatment === t));
     box.replaceChildren();
     if (used.length < 2) return;
     for (const key of ['all', ...used]) {
@@ -115,49 +119,73 @@
 
   function renderGrid() {
     const grid = $('grid');
+    if (!grid) return;
+    const fixed = grid.dataset.treatment;
+    let list = gallery.filter((g) => (fixed ? g.treatment === fixed : (current === 'all' || g.treatment === current)));
+    if (grid.dataset.healed) list = list.filter((g) => !isFresh(g));
+    if (grid.dataset.limit) list = list.slice(0, Number(grid.dataset.limit));
     grid.replaceChildren();
-    const list = gallery.filter((g) => current === 'all' || g.treatment === current);
     if (!list.length) { grid.append(el('p', { class: 'empty', text: 'בקרוב יעלו לכאן תמונות' })); return; }
     list.forEach((g) => grid.append(card(g)));
+    const s = $('gallery-sample');
+    if (s) s.hidden = !list.some((g) => String(g.after).includes('images/samples/'));
   }
 
   function renderHero() {
-    const pick = gallery.find((g) => g.featured && g.before) || gallery.find((g) => g.stage !== 'fresh' && g.before && g.treatment !== 'makeup') || gallery[0];
     const box = $('hero-ba');
+    if (!box) return;
+    const t = box.dataset.treatment;
+    const pool = gallery.filter((g) => !t || g.treatment === t);
+    const pick = pool.find((g) => g.featured && g.before) || pool.find((g) => !isFresh(g) && g.before) || pool.find((g) => !isFresh(g)) || pool[0];
     box.replaceChildren();
     if (pick) box.append(card(pick));
+  }
+
+  // תמונה בכל ריבוע טיפול בדף הבית: התוצאה האחרונה אחרי החלמה של אותו טיפול
+  function renderTiles() {
+    document.querySelectorAll('[data-tile]').forEach((tile) => {
+      const g = gallery.find((x) => x.treatment === tile.dataset.tile && !isFresh(x));
+      const img = tile.querySelector('img');
+      if (g && img) img.src = g.after;
+    });
   }
 
   function openLightbox(item) {
     const dlg = $('lightbox');
     const body = $('lb-body');
+    if (!dlg || !body) return;
     body.replaceChildren(photos(item));
     if (item.caption) body.append(el('p', { text: item.caption }));
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
-  $('lb-close').addEventListener('click', () => $('lightbox').close());
-  $('lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') e.target.close(); });
-
-  // כפתור "לתמונות של הסרות" מסנן את הגלריה
-  document.querySelectorAll('[data-filter]').forEach((a) => a.addEventListener('click', () => {
-    if (gallery.some((g) => g.treatment === a.dataset.filter)) { current = a.dataset.filter; renderChips(); renderGrid(); }
-  }));
+  if ($('lb-close')) $('lb-close').addEventListener('click', () => $('lightbox').close());
+  if ($('lightbox')) $('lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') e.target.close(); });
 
   // ---------- המלצות ----------
   function renderQuotes(list) {
     const box = $('quotes');
+    if (!box) return;
     box.replaceChildren();
     const real = (list || []).filter((q) => q && q.text);
     if (!real.length) { box.append(el('p', { class: 'empty', text: 'כאן יופיעו המלצות אמיתיות של לקוחות' })); return; }
-    for (const q of real) {
+    const limit = Number(box.dataset.limit) || real.length;
+    real.forEach((q, i) => {
       const who = [q.name || 'לקוחה', q.treatment ? TREATMENTS[q.treatment] : ''].filter(Boolean).join(' · ');
-      box.append(el('blockquote', { class: 'quote' }, el('p', { text: q.text }), who ? el('footer', { text: who }) : null));
+      const b = el('blockquote', { class: 'quote' }, el('p', { text: q.text }), el('footer', { text: who }));
+      if (i >= limit) b.hidden = true;
+      box.append(b);
+    });
+    if (real.length > limit) {
+      const more = el('button', { type: 'button', class: 'btn ghost more-btn', text: 'לעוד המלצות' });
+      more.addEventListener('click', () => { box.querySelectorAll('.quote[hidden]').forEach((q) => { q.hidden = false; }); more.remove(); });
+      box.after(more);
     }
   }
 
   // ---------- קליניקות ----------
   function renderClinics(list) {
     const box = $('clinic-list');
+    if (!box) return;
     box.replaceChildren();
     for (const c of (Array.isArray(list) ? list : []).filter((x) => x && x.city)) {
       const ph = el('div', { class: 'cph' });
@@ -174,30 +202,32 @@
 
   // ---------- שובר מתנה ----------
   function renderGift(g, settings) {
-    if (!g || typeof g !== 'object') return;
+    if (!g || typeof g !== 'object' || !$('gift-btn')) return;
     if (g.title) $('gift-title').textContent = g.title;
     if (g.subtitle) $('gift-sub').textContent = g.subtitle;
     if (g.text) $('gift-text').textContent = g.text;
     if (g.image) $('gift-img').src = g.image;
     if (g.button_text) $('gift-btn').textContent = g.button_text;
-    const wa = waUrl(Object.assign({}, settings, { whatsapp_message: g.whatsapp_message || settings.whatsapp_message }));
+    const wa = waUrl(settings, g.whatsapp_message);
     if (wa) $('gift-btn').href = wa;
   }
 
   // ---------- תפריט ----------
   const nav = $('nav'), mb = $('menu-btn');
-  mb.addEventListener('click', () => { nav.hidden = !nav.hidden; mb.setAttribute('aria-expanded', String(!nav.hidden)); });
-  nav.addEventListener('click', (e) => { if (e.target.tagName === 'A' && getComputedStyle(mb).display !== 'none') { nav.hidden = true; mb.setAttribute('aria-expanded', 'false'); } });
-  $('year').textContent = new Date().getFullYear();
+  if (nav && mb) {
+    mb.addEventListener('click', () => { nav.hidden = !nav.hidden; mb.setAttribute('aria-expanded', String(!nav.hidden)); });
+    nav.addEventListener('click', (e) => { if (e.target.tagName === 'A') { nav.hidden = true; mb.setAttribute('aria-expanded', 'false'); } });
+  }
+  if ($('year')) $('year').textContent = new Date().getFullYear();
 
   // ---------- טעינה ----------
   (async () => {
-    const [settings, items, quotes, clinics, gift] = await Promise.all([load('settings', {}), load('gallery', []), load('testimonials', []), load('clinics', []), load('gift', null)]);
+    const [settings, items, quotes, clinics, gift] = await Promise.all([
+      load('settings', {}), load('gallery', []), load('testimonials', []), load('clinics', []), load('gift', null)]);
     renderContact(settings || {});
     // תוצאות אחרי החלמה קודם, תמונות "מיד אחרי" בסוף
     gallery = (Array.isArray(items) ? items : []).filter((g) => g && g.after)
-      .sort((a, b) => (a.stage === 'fresh' && a.treatment !== 'makeup') - (b.stage === 'fresh' && b.treatment !== 'makeup'));
-    $('gallery-sample').hidden = !gallery.some((g) => String(g.after).includes('images/samples/'));
-    renderHero(); renderChips(); renderGrid(); renderQuotes(quotes); renderClinics(clinics); renderGift(gift, settings || {});
+      .sort((a, b) => isFresh(a) - isFresh(b));
+    renderHero(); renderTiles(); renderChips(); renderGrid(); renderQuotes(quotes); renderClinics(clinics); renderGift(gift, settings || {});
   })();
 }
