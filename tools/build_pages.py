@@ -383,6 +383,10 @@ def index_page():
     return head('שולמית אפרהימי · איפור קבוע', 'איפור קבוע בעבודת יד של אומנית: גבות בשיטת פודרה, פיגמנט שפתיים, קו ריסים והסרת איפור קבוע ישן. צפת ופתח תקווה.', 'index.html',
                 'Home page of a permanent makeup artist in Hebrew: hero with a full-width looping work video under the booking buttons, treatment tiles linking to a page per treatment, benefits, before and after highlights, about, reviews, gift voucher, two clinics and WhatsApp contact. Light cream page with burgundy bars and gold lotus logo.') + header('index.html') + f'''
 <section class="hero hero-home">
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/site/hero-work-poster.jpg" aria-label="סרטון קצר מעבודה של שולמית: פיגמנט שפתיים" width="960" height="540">
+    <source src="images/site/hero-work.webm" type="video/webm">
+    <source src="images/site/hero-work.mp4" type="video/mp4">
+  </video>
   <div class="wrap hero-in">
     <div class="hero-text">
       <p class="kicker">איפור קבוע · שולמית אפרהימי</p>
@@ -393,10 +397,6 @@ def index_page():
       </div>
     </div>
   </div>
-  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/site/hero-work-poster.jpg" aria-label="סרטון קצר מעבודה של שולמית: פיגמנט שפתיים" width="960" height="540">
-    <source src="images/site/hero-work.webm" type="video/webm">
-    <source src="images/site/hero-work.mp4" type="video/mp4">
-  </video>
 </section>
 
 <section class="sec cream" id="treatments">
