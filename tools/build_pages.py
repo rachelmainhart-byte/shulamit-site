@@ -13,6 +13,7 @@ def e(s):
 
 NAV = [('index.html#treatments', 'הטיפולים'), ('brows.html', 'גבות בשיטת פודרה'), ('lips.html', 'פיגמנט שפתיים'),
        ('lashline.html', 'קו ריסים'), ('removal.html', 'הסרת איפור קבוע'), ('makeup.html', 'איפור כלות וערב'),
+       ('shaping.html', 'עיצוב ושיקום גבות'), ('lift.html', 'הרמת גבות וריסים'),
        ('gallery.html', 'לפני ואחרי'), ('about.html', 'על שולמית'), ('index.html#gift', 'שובר מתנה'),
        ('index.html#clinics', 'הקליניקות'), ('#contact', 'יצירת קשר')]
 
@@ -94,7 +95,7 @@ def footer(msg):
     <img src="images/brand/logo-gold.png" alt="SHULAMIT Beauty Clinic" width="480" height="269">
   </div>
   <nav class="foot-nav" aria-label="ניווט בתחתית">
-    <a href="brows.html">גבות</a><a href="lips.html">שפתיים</a><a href="lashline.html">קו ריסים</a><a href="removal.html">הסרה</a><a href="makeup.html">כלות וערב</a><a href="gallery.html">לפני ואחרי</a><a href="about.html">על שולמית</a>
+    <a href="brows.html">גבות</a><a href="lips.html">שפתיים</a><a href="lashline.html">קו ריסים</a><a href="removal.html">הסרה</a><a href="makeup.html">כלות וערב</a><a href="shaping.html">עיצוב גבות</a><a href="lift.html">הרמת גבות וריסים</a><a href="gallery.html">לפני ואחרי</a><a href="about.html">על שולמית</a>
   </nav>
   <p>שולמית אפרהימי · איפור קבוע · צפת ופתח תקווה</p>
   <p class="small">© <span id="year"></span></p>
@@ -255,32 +256,54 @@ PAGES = [
        wa='היי שולמית, יש לי איפור קבוע ישן ואשמח לשמוע על הסרה'),
 ]
 
-def makeup_page():
-    msg = 'היי שולמית, אשמח לשמוע על איפור לאירוע'
-    return head('איפור כלות וערב · שולמית אפרהימי', 'איפור כלות ואיפור ערב לאירועים אצל שולמית אפרהימי.', 'makeup.html',
-                'Page about bridal and evening makeup for events, with a gallery and WhatsApp booking.') + header('makeup.html') + f'''
+OTHER = [
+  dict(key='makeup', page='makeup.html', title='איפור כלות וערב',
+       desc='איפור כלות ואיפור ערב לאירועים אצל שולמית אפרהימי.',
+       search='Page about bridal and evening makeup for events, with a gallery and WhatsApp booking.',
+       lead='מלבד איפור קבוע, שולמית מאפרת כלות ונשים לאירועים: איפור שמחמיא לפנים, מחזיק לאורך הערב ונראה טוב גם בתמונות.',
+       info=['מה כלול באיפור', 'ניסיון איפור לפני החתונה', 'הגעה למקום האירוע'],
+       btn='לתיאום איפור לאירוע', wa='היי שולמית, אשמח לשמוע על איפור לאירוע'),
+  dict(key='shaping', page='shaping.html', title='עיצוב ושיקום גבות',
+       desc='עיצוב גבות בצורה שמתאימה לפנים, ושיקום גבות, אצל שולמית אפרהימי. צפת ופתח תקווה.',
+       search='Page about brow shaping and brow restoration (not permanent makeup): what it is, gallery, what to know, WhatsApp booking.',
+       lead='עיצוב גבות בצורה שמתאימה לפנים שלך, וטיפול בגבות שצריכות שיקום, בלי איפור קבוע.',
+       info=['מה כולל הטיפול', 'כמה זמן הוא מחזיק', 'כל כמה זמן כדאי לחזור'],
+       btn='לתיאום בוואטסאפ', wa='היי שולמית, אשמח לשמוע על עיצוב ושיקום גבות'),
+  dict(key='lift', page='lift.html', title='הרמת גבות וריסים',
+       desc='הרמת גבות והרמת ריסים אצל שולמית אפרהימי: מבט פתוח ומסודר. צפת ופתח תקווה.',
+       search='Page about brow lift and lash lift treatments: what they are, gallery, what to know, WhatsApp booking.',
+       lead='הרמה וסידור של שערות הגבות והריסים, למבט פתוח ומסודר יותר.',
+       info=['כמה זמן התוצאה מחזיקה', 'מה לא עושים ביממה הראשונה', 'למי הטיפול לא מתאים'],
+       btn='לתיאום בוואטסאפ', wa='היי שולמית, אשמח לשמוע על הרמת גבות וריסים'),
+]
+
+def other_page(p):
+    msg = p['wa']
+    info = ''.join(f'<li>{t}: {todo()}</li>' for t in p['info'])
+    return head(p['title'] + ' · שולמית אפרהימי', p['desc'], p['page'], p['search']) + header(p['page']) + f'''
 <section class="page-hero">
   <div class="wrap page-hero-in">
     <div>
       <p class="crumb"><a href="index.html">דף הבית</a> › <a href="index.html#treatments">הטיפולים</a></p>
-      <h1>איפור כלות וערב</h1>
-      <p class="lead">מלבד איפור קבוע, שולמית מאפרת כלות ונשים לאירועים: איפור שמחמיא לפנים, מחזיק לאורך הערב ונראה טוב גם בתמונות.</p>
+      <h1>{p['title']}</h1>
+      <p class="lead">{p['lead']}</p>
       {sample()}
-      <a class="btn wa-link" href="{wa(msg)}" data-wa-msg="{e(msg)}" target="_blank" rel="noopener">לתיאום איפור לאירוע</a>
+      <a class="btn wa-link" href="{wa(msg)}" data-wa-msg="{e(msg)}" target="_blank" rel="noopener">{p['btn']}</a>
     </div>
-    <figure class="hero-ba" id="hero-ba" data-treatment="makeup"></figure>
+    <figure class="hero-ba" id="hero-ba" data-treatment="{p['key']}" data-fallback="images/samples/{p['key']}.svg"></figure>
   </div>
 </section>
 <section class="sec cream" id="gallery">
   <div class="wrap">
     <div class="st">{ORN}<h2>עבודות</h2></div>
-    <div class="grid" id="grid" data-treatment="makeup"></div>
+    <div class="grid" id="grid" data-treatment="{p['key']}"></div>
     <p class="sample" id="gallery-sample" hidden>תמונות לדוגמה</p>
   </div>
 </section>
 <section class="sec blush" id="info">
   <div class="wrap narrow">
-    <p>מה כלול, ניסיון איפור לפני החתונה והגעה למקום האירוע: {todo()}</p>
+    <div class="st">{ORN}<h2>מה חשוב לדעת</h2></div>
+    <ul class="ticks big">{info}</ul>
   </div>
 </section>
 ''' + contact_block(msg) + footer(msg)
@@ -327,6 +350,12 @@ TILES = [('brows', 'brows.html', 'גבות בשיטת פודרה', 'מילוי �
          ('lips', 'lips.html', 'פיגמנט שפתיים', 'שפתיים מלאות ואחידות, בגוון רענן', 'images/samples/lips-after.svg'),
          ('lashline', 'lashline.html', 'קו ריסים', 'מסגרת מודגשת לעיניים', 'images/samples/lash-after.svg'),
          ('removal', 'removal.html', 'הסרת איפור קבוע', 'לאיפור קבוע ישן שהכחיל או דהה', 'images/samples/removal-after.svg')]
+MORE_TILES = [('makeup', 'makeup.html', 'איפור כלות וערב', 'לכלות ולאירועים', 'images/samples/makeup.svg'),
+              ('shaping', 'shaping.html', 'עיצוב ושיקום גבות', 'צורה שמתאימה לפנים', 'images/samples/shaping.svg'),
+              ('lift', 'lift.html', 'הרמת גבות וריסים', 'מבט פתוח ומסודר', 'images/samples/lift.svg')]
+
+def tiles_html(items):
+    return '\n'.join(f'''      <a class="tile" href="{h}" data-tile="{k}"><span class="tile-img"><img src="{img}" alt="" loading="lazy"></span><span class="tile-txt"><strong>{t}</strong><span>{s}</span></span></a>''' for k, h, t, s, img in items)
 
 BENEFITS = [('הדגשת היופי הטבעי', 'חיזוק תווי הפנים והבלטת היופי שכבר קיים, בלי לשנות את המראה הטבעי.'),
             ('השלמת חוסרים', 'מילוי אזורים דלילים בגבות, יצירת מראה שפתיים מלא ואחיד יותר והדגשת קו הריסים.'),
@@ -340,7 +369,8 @@ BENEFITS = [('הדגשת היופי הטבעי', 'חיזוק תווי הפנים
 def index_page():
     msg = 'היי שולמית, הגעתי מהאתר ואשמח לשמוע פרטים על איפור קבוע'
     gift_msg = 'היי שולמית, אשמח להזמין שובר מתנה'
-    tiles = '\n'.join(f'''      <a class="tile" href="{h}" data-tile="{k}"><span class="tile-img"><img src="{img}" alt="" loading="lazy"></span><span class="tile-txt"><strong>{t}</strong><span>{s}</span></span></a>''' for k, h, t, s, img in TILES)
+    tiles = tiles_html(TILES)
+    more_tiles = tiles_html(MORE_TILES)
     def ben(i, b):
         return f'      <li><strong>{b[0]}:</strong> {b[1]}</li>'
     ben_top = '\n'.join(ben(i, b) for i, b in enumerate(BENEFITS[:4]))
@@ -368,9 +398,9 @@ def index_page():
     <div class="tiles">
 {tiles}
     </div>
-    <div class="also-row">
-      <a href="makeup.html"><strong>איפור כלות וערב</strong></a>
-      <span><strong>טיפולים נוספים:</strong> עיצוב ושיקום גבות, הרמת גבות וריסים</span>
+    <h3 class="tiles-sub">עוד טיפולים</h3>
+    <div class="tiles tiles-more">
+{more_tiles}
     </div>
   </div>
 </section>
@@ -444,6 +474,7 @@ def write(name, content):
 write('index.html', index_page())
 for p in PAGES:
     write(p['page'], treatment_page(p))
-write('makeup.html', makeup_page())
+for p in OTHER:
+    write(p['page'], other_page(p))
 write('gallery.html', gallery_page())
 write('about.html', about_page())

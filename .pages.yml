@@ -21,9 +21,11 @@ content:
             - { value: lashline, label: קו ריסים }
             - { value: removal, label: הסרת איפור קבוע }
             - { value: makeup, label: איפור כלות וערב }
+            - { value: shaping, label: עיצוב ושיקום גבות }
+            - { value: lift, label: הרמת גבות וריסים }
       - name: stage
         label: מתי צולמה תמונת האחרי
-        description: לאיפור כלות וערב זה לא משנה
+        description: רק לאיפור קבוע. לאיפור, עיצוב והרמה זה לא משנה
         type: select
         default: healed
         options:
@@ -68,6 +70,8 @@ content:
             - { value: lashline, label: קו ריסים }
             - { value: removal, label: הסרת איפור קבוע }
             - { value: makeup, label: איפור כלות וערב }
+            - { value: shaping, label: עיצוב ושיקום גבות }
+            - { value: lift, label: הרמת גבות וריסים }
 
   - name: clinics
     label: הקליניקות

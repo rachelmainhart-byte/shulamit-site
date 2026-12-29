@@ -229,8 +229,6 @@ p{margin:0 0 12px}
 .tile-txt{display:block;padding:12px 12px 14px}
 .tile-txt strong{display:block;font:400 18px/1.25 var(--serif);color:var(--burgundy);margin-bottom:4px}
 .tile-txt span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
-.also-row{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;margin-top:22px;text-align:center;color:var(--text)}
-.also-row a{color:var(--burgundy)}
 
 /* יתרונות בדף הבית */
 .why-more summary{cursor:pointer;color:var(--burgundy);font-weight:500;text-align:center;padding:12px;min-height:44px;list-style:none}
@@ -258,3 +256,9 @@ p{margin:0 0 12px}
 
 .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0 0 14px}
 .foot-nav a{color:#ecd3d6;text-decoration:none;font-size:14px;padding:6px 2px}
+
+/* עוד טיפולים */
+.tiles-sub{text-align:center;font-size:22px;margin:30px 0 14px}
+@media (max-width:899px){.tiles-more .tile:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:center}}
+@media (min-width:900px){.tiles-more{grid-template-columns:repeat(3,minmax(0,1fr));max-width:75%;margin-inline:auto}}
+.hero-fallback{display:block;width:100%;height:auto}

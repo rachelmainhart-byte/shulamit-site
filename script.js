@@ -1,7 +1,8 @@
 // האתר של שולמית: הגלריה, ההמלצות, הקליניקות, השובר ופרטי הקשר נטענים מקבצי content/
 // ששולמית מעדכנת מעמוד הניהול. הטקסטים הקבועים של כל דף נבנים מ-tools/build_pages.py.
 {
-  const TREATMENTS = { brows: 'גבות', lips: 'שפתיים', lashline: 'קו ריסים', removal: 'הסרה', makeup: 'איפור כלות וערב' };
+  const TREATMENTS = { brows: 'גבות', lips: 'שפתיים', lashline: 'קו ריסים', removal: 'הסרה', makeup: 'איפור כלות וערב', shaping: 'עיצוב ושיקום גבות', lift: 'הרמת גבות וריסים' };
+  const PMU = ['brows', 'lips', 'lashline', 'removal'];
   const $ = (id) => document.getElementById(id);
 
   const el = (tag, attrs = {}, ...kids) => {
@@ -74,7 +75,7 @@
   // ---------- גלריה ----------
   let gallery = [];
   let current = 'all';
-  const isFresh = (g) => g.stage === 'fresh' && g.treatment !== 'makeup';
+  const isFresh = (g) => g.stage === 'fresh' && PMU.includes(g.treatment);
 
   function photos(item) {
     const pair = el('div', { class: 'pair' + (item.before ? '' : ' one') });
@@ -94,7 +95,7 @@
     const btn = el('button', { type: 'button', 'aria-label': 'להגדלה' }, photos(item));
     btn.addEventListener('click', () => openLightbox(item));
     const cap = el('figcaption', {},
-      item.treatment === 'makeup' ? null : el('span', { class: 'badge' + (fresh ? ' fresh' : ''), text: fresh ? 'מיד אחרי הטיפול' : 'אחרי החלמה' }),
+      !PMU.includes(item.treatment) ? null : el('span', { class: 'badge' + (fresh ? ' fresh' : ''), text: fresh ? 'מיד אחרי הטיפול' : 'אחרי החלמה' }),
       el('span', { text: item.caption || TREATMENTS[item.treatment] || '' }));
     if (fresh) {
       cap.append(el('p', { class: 'warn', text: item.treatment === 'lips'
@@ -139,6 +140,8 @@
     const pick = pool.find((g) => g.featured && g.before) || pool.find((g) => !isFresh(g) && g.before) || pool.find((g) => !isFresh(g)) || pool[0];
     box.replaceChildren();
     if (pick) box.append(card(pick));
+    else if (box.dataset.fallback) box.append(el('img', { class: 'hero-fallback', src: box.dataset.fallback, alt: '' }));
+    else box.hidden = true;
   }
 
   // תמונה בכל ריבוע טיפול בדף הבית: התוצאה האחרונה אחרי החלמה של אותו טיפול
