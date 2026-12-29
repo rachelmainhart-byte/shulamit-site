@@ -263,7 +263,7 @@ p{margin:0 0 12px}
 
 /* סרטון פתיחה בדף הבית: גובה פי 3 מהפס הבורדו (לוגו 54 + ריווח 16 + קו 1 = 71px) */
 .hero-home{padding-top:36px}
-.hero-home .hero-in{grid-template-columns:1fr}
+.hero-home .hero-in{display:block}
 .hero-home .hero-text{text-align:center}
 .hero-home .lead{margin-inline:auto}
 .hero-home .row-btns{justify-content:center}
