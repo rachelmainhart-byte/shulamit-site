@@ -70,7 +70,7 @@ def header(page):
 <header class="hdr">
   <button class="menu-btn" id="menu-btn" aria-label="תפריט" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
   <a class="logo" href="index.html" aria-label="שולמית, לדף הבית">
-    <img src="images/brand/logo-gold.png" alt="SHULAMIT Beauty Clinic" width="480" height="269">
+    <img src="images/brand/logo-gold-2.png" alt="SHULAMIT Beauty Clinic" width="480" height="269">
   </a>
   <a class="hdr-wa wa-link" href="{wa('היי שולמית, הגעתי מהאתר ואשמח לשמוע פרטים על איפור קבוע')}" target="_blank" rel="noopener" aria-label="וואטסאפ">{WA_ICON}</a>
   <nav id="nav" class="nav" hidden>
@@ -97,7 +97,7 @@ def footer(msg):
 
 <footer class="foot">
   <div class="logo foot-logo">
-    <img src="images/brand/logo-gold.png" alt="SHULAMIT Beauty Clinic" width="480" height="269">
+    <img src="images/brand/logo-gold-2.png" alt="SHULAMIT Beauty Clinic" width="480" height="269">
   </div>
   <nav class="foot-nav" aria-label="ניווט בתחתית">
     <a href="brows.html">גבות</a><a href="lips.html">שפתיים</a><a href="lashline.html">קו ריסים</a><a href="removal.html">הסרה</a><a href="makeup.html">כלות וערב</a><a href="shaping.html">עיצוב גבות</a><a href="lift.html">הרמת גבות וריסים</a><a href="gallery.html">לפני ואחרי</a><a href="about.html">על שולמית</a>
