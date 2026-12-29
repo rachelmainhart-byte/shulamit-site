@@ -191,7 +191,7 @@ p{margin:0 0 12px}
 
 /* שובר מתנה */
 .gift{display:grid;gap:24px;align-items:center}
-.gift img{width:100%;max-width:340px;margin:0 auto;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--gold-soft)}
+.gift #gift-img{width:100%;max-width:340px;margin:0 auto;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--gold-soft)}
 .gift p{color:var(--text);font-size:16.5px}
 @media (min-width:760px){.gift{grid-template-columns:320px minmax(0,1fr)}}
 
@@ -270,3 +270,4 @@ p{margin:0 0 12px}
 .hero-home .lead{margin-inline:auto}
 .hero-home .row-btns{justify-content:center;margin-top:56px}
 .hero-video{display:block;width:100vw;max-width:none;height:250px;object-fit:cover;object-position:50% 50%;margin:6px calc(50% - 50vw) 0;border:0;border-block:1.2px solid var(--gold);box-sizing:border-box;background:var(--pink)}
+#gift-btn{display:table;margin-inline:auto}

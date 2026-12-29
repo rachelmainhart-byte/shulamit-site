@@ -173,8 +173,8 @@
     if (!real.length) { box.append(el('p', { class: 'empty', text: 'כאן יופיעו המלצות אמיתיות של לקוחות' })); return; }
     const limit = Number(box.dataset.limit) || real.length;
     real.forEach((q, i) => {
-      const who = [q.name || 'לקוחה', q.treatment ? TREATMENTS[q.treatment] : ''].filter(Boolean).join(' · ');
-      const b = el('blockquote', { class: 'quote' }, el('p', { text: q.text }), el('footer', { text: who }));
+      const who = [q.name, q.treatment ? TREATMENTS[q.treatment] : ''].filter(Boolean).join(' · ');
+      const b = el('blockquote', { class: 'quote' }, el('p', { text: q.text }), who ? el('footer', { text: who }) : null);
       if (i >= limit) b.hidden = true;
       box.append(b);
     });
