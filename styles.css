@@ -78,11 +78,12 @@ p{margin:0 0 12px}
 .cream{background:var(--cream)} .blush{background:var(--blush)}
 .st{text-align:center;margin-bottom:26px}
 .st.start{text-align:start}
-.orn{display:block;width:70px;height:12px;margin:0 auto 10px;background:
-  linear-gradient(var(--gold),var(--gold)) left center/28px 1px no-repeat,
-  linear-gradient(var(--gold),var(--gold)) right center/28px 1px no-repeat}
-.orn::after{content:"";display:block;width:8px;height:8px;margin:2px auto;border:1px solid var(--gold);transform:rotate(45deg)}
-.st.start .orn{margin-inline:0}
+.orn{display:block;direction:ltr;text-align:center;line-height:0;height:40px;margin:0 0 12px;white-space:nowrap}
+.orn img{display:inline-block;height:40px;width:auto;margin:0 10px;vertical-align:bottom}
+.orn::before,.orn::after{content:"";display:inline-block;width:62px;height:1px;vertical-align:bottom;margin-bottom:9px}
+.orn::before{background:linear-gradient(to right,rgba(184,137,43,0),var(--gold))}
+.orn::after{background:linear-gradient(to left,rgba(184,137,43,0),var(--gold))}
+.st.start .orn{text-align:right}
 .st h2{font-size:clamp(26px,5vw,34px)}
 .st p{font-size:15px;color:var(--muted);margin:8px 0 0}
 
