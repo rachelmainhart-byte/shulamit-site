@@ -396,7 +396,7 @@ def index_page():
 
 <section class="sec cream" id="treatments">
   <div class="wrap">
-    <div class="st">{ORN}<h2>הטיפולים</h2><p>בחרי טיפול כדי לקרוא עליו, לראות תוצאות ולדעת איך מחלימים</p></div>
+    <div class="st">{ORN}<h2>הטיפולים</h2><p>בחרי טיפול כדי לקרוא עליו, לראות תוצאות ולקבל את כל הפרטים</p></div>
     <div class="tiles">
 {tiles}
 {more_tiles}
