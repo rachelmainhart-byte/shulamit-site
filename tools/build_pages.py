@@ -1,9 +1,14 @@
 # בונה את דפי האתר מהטקסטים שבקובץ הזה. מריצים: python3 tools/build_pages.py
 # הגלריה, ההמלצות, הקליניקות, השובר ופרטי הקשר נטענים בזמן אמת מ-content/ (עמוד הניהול).
-import os, urllib.parse, html
+import os, urllib.parse, html, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://rachelmainhart-byte.github.io/shulamit-site/'
 PHONE = '972533966277'
+
+def ver(name):
+    # גרסה לפי תוכן הקובץ, כדי שהטלפון לא יציג עיצוב ישן מהזיכרון
+    return hashlib.md5(open(os.path.join(ROOT, name), 'rb').read()).hexdigest()[:8]
+
 
 def wa(msg):
     return f'https://wa.me/{PHONE}?text=' + urllib.parse.quote(msg)
@@ -51,7 +56,7 @@ def head(title, desc, page, search):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Bellefair&family=Heebo:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={ver('styles.css')}">
 </head>
 '''
 
@@ -110,7 +115,7 @@ def footer(msg):
   <div id="lb-body"></div>
 </dialog>
 
-<script src="script.js"></script>
+<script src="script.js?v={ver('script.js')}"></script>
 </body>
 </html>
 '''

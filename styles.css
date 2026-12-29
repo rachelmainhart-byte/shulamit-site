@@ -267,4 +267,4 @@ p{margin:0 0 12px}
 .hero-home .hero-text{text-align:center}
 .hero-home .lead{margin-inline:auto}
 .hero-home .row-btns{justify-content:center}
-.hero-video{display:block;width:100%;aspect-ratio:32/9;max-height:36vh;object-fit:cover;object-position:50% 50%;margin-top:30px;background:var(--pink)}
+.hero-video{display:block;width:100%;height:28.125vw;height:min(28.125vw,36vh);object-fit:cover;object-position:50% 50%;margin-top:30px;background:var(--pink)}
