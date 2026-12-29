@@ -262,9 +262,9 @@ p{margin:0 0 12px}
 .hero-fallback{display:block;width:100%;height:auto}
 
 /* סרטון פתיחה בדף הבית: גובה פי 3 מהפס הבורדו (לוגו 54 + ריווח 16 + קו 1 = 71px) */
-.hero-home{padding-top:0}
+.hero-home{padding-top:36px}
 .hero-home .hero-in{grid-template-columns:1fr}
 .hero-home .hero-text{text-align:center}
 .hero-home .lead{margin-inline:auto}
 .hero-home .row-btns{justify-content:center}
-.hero-video{display:block;width:100%;height:213px;object-fit:cover;object-position:50% 50%;margin:0 0 30px;background:var(--pink)}
+.hero-video{display:block;width:100%;height:213px;object-fit:cover;object-position:50% 50%;margin:6px 0 0;border:1px solid var(--gold);box-sizing:border-box;background:var(--pink)}
