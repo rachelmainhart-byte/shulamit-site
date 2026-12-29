@@ -8,9 +8,10 @@
   },
   {
     "city": "פתח תקווה",
-    "photo": "",
+    "photo": "images/site/clinic-pt-2.jpg",
     "address": "רחוב משה דיין 10, כניסה A, קומה 7, פתח תקווה",
     "days": "",
-    "waze": "https://waze.com/ul?q=%D7%9E%D7%A9%D7%94%20%D7%93%D7%99%D7%99%D7%9F%2010%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94&navigate=yes"
+    "waze": "https://waze.com/ul?q=%D7%9E%D7%A9%D7%94%20%D7%93%D7%99%D7%99%D7%9F%2010%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94&navigate=yes",
+    "photo2": "images/site/clinic-pt-1.jpg"
   }
 ]

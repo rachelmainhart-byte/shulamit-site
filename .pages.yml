@@ -81,6 +81,7 @@ content:
     fields:
       - { name: city, label: עיר, type: string, required: true }
       - { name: photo, label: תמונה של הקליניקה, type: image }
+      - { name: photo2, label: תמונה שנייה (לא חובה), type: image }
       - { name: address, label: כתובת, type: string }
       - { name: days, label: ימים ושעות, type: string }
       - name: waze

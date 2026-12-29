@@ -192,8 +192,9 @@
     box.replaceChildren();
     for (const c of (Array.isArray(list) ? list : []).filter((x) => x && x.city)) {
       const ph = el('div', { class: 'cph' });
-      if (c.photo) ph.append(el('img', { src: c.photo, alt: 'הקליניקה ב' + c.city, loading: 'lazy', decoding: 'async' }));
-      else ph.append(el('span', { text: 'תמונה בקרוב' }));
+      for (const src of [c.photo, c.photo2].filter(Boolean)) ph.append(el('img', { src, alt: 'הקליניקה ב' + c.city, loading: 'lazy', decoding: 'async' }));
+      if (c.photo && c.photo2) ph.classList.add('two');
+      if (!c.photo && !c.photo2) ph.append(el('span', { text: 'תמונה בקרוב' }));
       const body = el('div', { class: 'cbody' }, el('h3', { text: c.city }));
       const line = (label, v) => { const p = el('p'); p.append(el('strong', { text: label + ': ' })); if (v) p.append(document.createTextNode(v)); else p.append(el('span', { class: 'todo', text: 'יתווסף' })); body.append(p); };
       line('כתובת', c.address);
