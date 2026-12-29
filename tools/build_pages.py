@@ -165,7 +165,7 @@ def treatment_page(p):
       <h1>{p['title']}</h1>
       <p class="lead">{p['lead']}</p>
       {sample() if p.get('lead_sample') else ''}
-      <a class="btn wa-link" href="{wa(msg)}" data-wa-msg="{e(msg)}" target="_blank" rel="noopener">לתיאום בוואטסאפ</a>
+      <a class="btn wa-link" href="{wa(msg)}" data-wa-msg="{e(msg)}" target="_blank" rel="noopener">לתיאום תור</a>
     </div>
     <figure class="hero-ba" id="hero-ba" data-treatment="{p['key']}"></figure>
   </div>
@@ -262,19 +262,19 @@ OTHER = [
        search='Page about bridal and evening makeup for events, with a gallery and WhatsApp booking.',
        lead='מלבד איפור קבוע, שולמית מאפרת כלות ונשים לאירועים: איפור שמחמיא לפנים, מחזיק לאורך הערב ונראה טוב גם בתמונות.',
        info=['מה כלול באיפור', 'ניסיון איפור לפני החתונה', 'הגעה למקום האירוע'],
-       btn='לתיאום איפור לאירוע', wa='היי שולמית, אשמח לשמוע על איפור לאירוע'),
+       btn='לתיאום תור', wa='היי שולמית, אשמח לשמוע על איפור לאירוע'),
   dict(key='shaping', page='shaping.html', title='עיצוב ושיקום גבות',
        desc='עיצוב גבות בצורה שמתאימה לפנים, ושיקום גבות, אצל שולמית אפרהימי. צפת ופתח תקווה.',
        search='Page about brow shaping and brow restoration (not permanent makeup): what it is, gallery, what to know, WhatsApp booking.',
        lead='עיצוב גבות בצורה שמתאימה לפנים שלך, וטיפול בגבות שצריכות שיקום, בלי איפור קבוע.',
        info=['מה כולל הטיפול', 'כמה זמן הוא מחזיק', 'כל כמה זמן כדאי לחזור'],
-       btn='לתיאום בוואטסאפ', wa='היי שולמית, אשמח לשמוע על עיצוב ושיקום גבות'),
+       btn='לתיאום תור', wa='היי שולמית, אשמח לשמוע על עיצוב ושיקום גבות'),
   dict(key='lift', page='lift.html', title='הרמת גבות וריסים',
        desc='הרמת גבות והרמת ריסים אצל שולמית אפרהימי: מבט פתוח ומסודר. צפת ופתח תקווה.',
        search='Page about brow lift and lash lift treatments: what they are, gallery, what to know, WhatsApp booking.',
        lead='הרמה וסידור של שערות הגבות והריסים, למבט פתוח ומסודר יותר.',
        info=['כמה זמן התוצאה מחזיקה', 'מה לא עושים ביממה הראשונה', 'למי הטיפול לא מתאים'],
-       btn='לתיאום בוואטסאפ', wa='היי שולמית, אשמח לשמוע על הרמת גבות וריסים'),
+       btn='לתיאום תור', wa='היי שולמית, אשמח לשמוע על הרמת גבות וריסים'),
 ]
 
 def other_page(p):
