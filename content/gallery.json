@@ -9,10 +9,8 @@
   },
   {
     "treatment": "lips",
-    "stage": "healed",
-    "before": "images/samples/lips-before.svg",
-    "after": "images/samples/lips-after.svg",
-    "caption": "שפתיים",
+    "after": "images/uploads/lips-result-1.jpg",
+    "caption": "פיגמנט שפתיים",
     "featured": false
   },
   {

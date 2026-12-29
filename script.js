@@ -95,7 +95,7 @@
     const btn = el('button', { type: 'button', 'aria-label': 'להגדלה' }, photos(item));
     btn.addEventListener('click', () => openLightbox(item));
     const cap = el('figcaption', {},
-      !PMU.includes(item.treatment) ? null : el('span', { class: 'badge' + (fresh ? ' fresh' : ''), text: fresh ? 'מיד אחרי הטיפול' : 'אחרי החלמה' }),
+      (!PMU.includes(item.treatment) || !item.stage) ? null : el('span', { class: 'badge' + (fresh ? ' fresh' : ''), text: fresh ? 'מיד אחרי הטיפול' : 'אחרי החלמה' }),
       el('span', { text: item.caption || TREATMENTS[item.treatment] || '' }));
     if (fresh) {
       cap.append(el('p', { class: 'warn', text: item.treatment === 'lips'
