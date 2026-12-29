@@ -397,9 +397,6 @@ def index_page():
     <div class="st">{ORN}<h2>הטיפולים</h2><p>בחרי טיפול כדי לקרוא עליו, לראות תוצאות ולדעת איך מחלימים</p></div>
     <div class="tiles">
 {tiles}
-    </div>
-    <h3 class="tiles-sub">עוד טיפולים</h3>
-    <div class="tiles tiles-more">
 {more_tiles}
     </div>
   </div>
