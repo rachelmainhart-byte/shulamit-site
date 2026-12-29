@@ -376,20 +376,22 @@ def index_page():
     ben_top = '\n'.join(ben(i, b) for i, b in enumerate(BENEFITS[:4]))
     ben_rest = '\n'.join(ben(i, b) for i, b in enumerate(BENEFITS[4:]))
     return head('שולמית אפרהימי · איפור קבוע', 'איפור קבוע בעבודת יד של אומנית: גבות בשיטת פודרה, פיגמנט שפתיים, קו ריסים והסרת איפור קבוע ישן. צפת ופתח תקווה.', 'index.html',
-                'Home page of a permanent makeup artist in Hebrew: hero with before and after, treatment tiles linking to a page per treatment, benefits, before and after highlights, about, reviews, gift voucher, two clinics and WhatsApp contact. Light cream page with burgundy bars and gold lotus logo.') + header('index.html') + f'''
-<section class="hero">
+                'Home page of a permanent makeup artist in Hebrew: hero with a full-width looping work video under the booking buttons, treatment tiles linking to a page per treatment, benefits, before and after highlights, about, reviews, gift voucher, two clinics and WhatsApp contact. Light cream page with burgundy bars and gold lotus logo.') + header('index.html') + f'''
+<section class="hero hero-home">
   <div class="wrap hero-in">
     <div class="hero-text">
       <p class="kicker">איפור קבוע · שולמית אפרהימי</p>
       <h1>יופי טבעי, בקו מדויק</h1>
       <p class="lead">איפור קבוע נועד להדגיש את היופי הטבעי, לשפר ולרענן את מראה הפנים, ולהעניק מראה מטופח והרמוני יותר, בלי הצורך להתאפר בכל יום.</p>
       <div class="row-btns center-sm">
-        <a class="btn wa-link" href="{wa(msg)}" target="_blank" rel="noopener">לתיאום בוואטסאפ</a>
-        <a class="btn ghost" href="#treatments">לטיפולים</a>
+        <a class="btn wa-link" href="{wa(msg)}" target="_blank" rel="noopener">לתיאום תור</a>
       </div>
     </div>
-    <figure class="hero-ba" id="hero-ba"></figure>
   </div>
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/site/hero-work-poster.jpg" aria-label="סרטון קצר מעבודה של שולמית: פיגמנט שפתיים" width="960" height="540">
+    <source src="images/site/hero-work.webm" type="video/webm">
+    <source src="images/site/hero-work.mp4" type="video/mp4">
+  </video>
 </section>
 
 <section class="sec cream" id="treatments">

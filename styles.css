@@ -260,3 +260,11 @@ p{margin:0 0 12px}
 /* עוד טיפולים */
 @media (max-width:899px){.tiles .tile:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:center}}
 .hero-fallback{display:block;width:100%;height:auto}
+
+/* סרטון פתיחה בדף הבית */
+.hero-home{padding-bottom:0}
+.hero-home .hero-in{grid-template-columns:1fr}
+.hero-home .hero-text{text-align:center}
+.hero-home .lead{margin-inline:auto}
+.hero-home .row-btns{justify-content:center}
+.hero-video{display:block;width:100%;aspect-ratio:16/9;max-height:72vh;object-fit:cover;margin-top:30px;background:var(--pink)}

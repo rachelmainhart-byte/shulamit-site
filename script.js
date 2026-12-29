@@ -231,6 +231,8 @@
     // תוצאות אחרי החלמה קודם, תמונות "מיד אחרי" בסוף
     gallery = (Array.isArray(items) ? items : []).filter((g) => g && g.after)
       .sort((a, b) => isFresh(a) - isFresh(b));
+    const hv = $('hero-video');
+    if (hv && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
     renderHero(); renderTiles(); renderChips(); renderGrid(); renderQuotes(quotes); renderClinics(clinics); renderGift(gift, settings || {});
   })();
 }
