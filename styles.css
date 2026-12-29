@@ -77,13 +77,13 @@ p{margin:0 0 12px}
 .sec{padding:52px 0}
 .cream{background:var(--cream)} .blush{background:var(--blush)}
 .st{text-align:center;margin-bottom:26px}
-.st.start{text-align:start}
+.st.start{text-align:center}
 .orn{display:block;direction:ltr;text-align:center;line-height:0;height:40px;margin:0 0 12px;white-space:nowrap}
 .orn img{display:inline-block;height:40px;width:auto;margin:0 10px;vertical-align:bottom}
 .orn::before,.orn::after{content:"";display:inline-block;width:62px;height:1px;vertical-align:bottom;margin-bottom:9px}
 .orn::before{background:linear-gradient(to right,rgba(184,137,43,0),var(--gold))}
 .orn::after{background:linear-gradient(to left,rgba(184,137,43,0),var(--gold))}
-.st.start .orn{text-align:right}
+.st.start .orn{text-align:center}
 .st h2{font-size:clamp(26px,5vw,34px)}
 .st p{font-size:15px;color:var(--muted);margin:8px 0 0}
 
@@ -250,7 +250,7 @@ p{margin:0 0 12px}
 @media (min-width:860px){.page-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.page-hero{padding:52px 0}}
 
 .more{text-align:center;margin-top:20px}
-.more.start{text-align:start}
+.more.start{text-align:center}
 .more a{color:var(--burgundy)}
 .more-btn{display:block;margin:18px auto 0}
 .pull{margin:16px 0;padding:6px 18px;border-inline-start:2px solid var(--gold);font:400 19px/1.55 var(--serif);color:var(--burgundy)}
